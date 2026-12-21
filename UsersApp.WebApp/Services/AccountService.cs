@@ -49,6 +49,10 @@ namespace UsersApp.WebApp.Services
                 {
                     user = null;
                 }
+                else
+                {
+                    user.LastLogin = DateTime.Now;
+                }
             }
             return user;
         }
