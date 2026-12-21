@@ -21,7 +21,14 @@
 </form>
 
 <div class="text-danger mt-2">
-    @Model.StatusMessage
+    @if (Model?.StatusMessage is not null)
+    {
+        @Model.StatusMessage
+    }
+</div>
+
+<div>
+    <a asp-controller="Account" asp-action="Register">Register a new account</a>
 </div>
 
 @section Scripts {
