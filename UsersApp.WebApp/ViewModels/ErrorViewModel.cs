@@ -1,4 +1,4 @@
-namespace UsersApp.WebApp.Models
+namespace UsersApp.WebApp.ViewModels
 {
     public class ErrorViewModel
     {

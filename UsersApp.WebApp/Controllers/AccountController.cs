@@ -1,0 +1,65 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using System.Data.Common;
+using UsersApp.WebApp.Models;
+using UsersApp.WebApp.Services;
+using UsersApp.WebApp.ViewModels;
+
+namespace UsersApp.WebApp.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly AccountService accountService;
+
+        public AccountController(AccountService service)
+        {
+            accountService = service;
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            if (!accountService.RegisterUser(model.Name, model.Email, model.Password))
+            {
+                ModelState.AddModelError(nameof(model.Email), "Entered email is already in use");
+                return View(model);
+            }
+            TempData["RegisterMessage"] = "You have successfully registered. Please verify your account using the link sent to your email inbox.";
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpPost]
+        public IActionResult Verify(string token)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string email, string password)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            return RedirectToAction(nameof(Login));
+        }
+    }
+}
