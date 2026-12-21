@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Data.Common;
+using System.Security.Claims;
 using UsersApp.WebApp.Models;
 using UsersApp.WebApp.Services;
 using UsersApp.WebApp.ViewModels;
@@ -51,15 +54,36 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(string email, string password)
+        public async Task<IActionResult> Login(LoginViewModel model)
         {
-            throw new NotImplementedException();
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var user = accountService.Login(model.Email, model.Password);
+            if (user is null)
+            {
+                model.StatusMessage = "Invalid email or password";
+                return View(model);
+            }
+            Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())];
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        public IActionResult Logout()
+        public async Task<IActionResult> Logout()
         {
+            await HttpContext.SignOutAsync();
             return RedirectToAction(nameof(Login));
+        }
+
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
         }
     }
 }

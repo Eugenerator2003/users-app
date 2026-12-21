@@ -23,7 +23,7 @@ namespace UsersApp.WebApp.Services
             ArgumentNullException.ThrowIfNullOrWhiteSpace(name);
             ArgumentNullException.ThrowIfNullOrWhiteSpace(email);
             ArgumentNullException.ThrowIfNullOrWhiteSpace(password);
-            var user = new User(name, email);
+            var user = new User(name, email.ToLower());
             user.PasswordHash = hasher.HashPassword(user, password);
             try
             {
@@ -36,6 +36,21 @@ namespace UsersApp.WebApp.Services
             }
             verifier.SendEmailAsync(user);
             return true;
+        }
+
+        public User? Login(string email, string password)
+        {
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(email);
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(password);
+            var user = db.Users.FirstOrDefault(u => u.Email == email.ToLower());
+            if (user is not null)
+            {
+                if (hasher.VerifyHashedPassword(user, user.PasswordHash, password) == PasswordVerificationResult.Failed)
+                {
+                    user = null;
+                }
+            }
+            return user;
         }
     }
 }
