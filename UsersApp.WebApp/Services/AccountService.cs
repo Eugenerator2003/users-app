@@ -42,7 +42,8 @@ namespace UsersApp.WebApp.Services
         {
             ArgumentNullException.ThrowIfNullOrWhiteSpace(email);
             ArgumentNullException.ThrowIfNullOrWhiteSpace(password);
-            var user = db.Users.FirstOrDefault(u => u.Email == email.ToLower());
+            email = email.ToLower();
+            var user = db.Users.FirstOrDefault(u => u.Email == email);
             if (user is not null)
             {
                 if (hasher.VerifyHashedPassword(user, user.PasswordHash, password) == PasswordVerificationResult.Failed)
@@ -52,6 +53,7 @@ namespace UsersApp.WebApp.Services
                 else
                 {
                     user.LastLogin = DateTime.Now;
+                    db.SaveChanges();
                 }
             }
             return user;
@@ -73,7 +75,7 @@ namespace UsersApp.WebApp.Services
             users = users
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize);
-            return new PaginationResult<User>(users.ToArray(), page, page, total);
+            return new PaginationResult<User>(users.ToArray(), page, pageSize, total);
         }
     }
 }
