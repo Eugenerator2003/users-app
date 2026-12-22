@@ -1,5 +1,9 @@
 ﻿@model LoginViewModel
 
+@{
+    var registerMessage = TempData["RegisterMessage"];
+}
+
 <h2>Register</h2>
 
 <form asp-controller="Account" asp-action="Login" method="post">
@@ -19,6 +23,13 @@
 
     <button type="submit" class="btn btn-primary">Login</button>
 </form>
+
+<div class="text-success">
+    @if (registerMessage is not null)
+    {
+        @registerMessage
+    }
+</div>
 
 <div class="text-danger mt-2">
     @if (Model?.StatusMessage is not null)
