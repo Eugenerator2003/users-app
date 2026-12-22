@@ -135,6 +135,11 @@ namespace UsersApp.WebApp.Services
             db.SaveChanges();
         }
 
+        public User? GetUserById(int id)
+        {
+            return GetUser(id);
+        }
+
         private User? GetUser(int id)
         {
             return db.Users.FirstOrDefault(u => u.Id == id);

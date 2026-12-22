@@ -66,17 +66,14 @@ namespace UsersApp.WebApp.Controllers
                 model.StatusMessage = "Invalid email or password";
                 return View(model);
             }
-            Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())];
-            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var principal = new ClaimsPrincipal(identity);
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            await LoginWithContext(user.Id);
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync();
+            await LogoutWithContext();
             return RedirectToAction(nameof(Login));
         }
 
@@ -102,12 +99,13 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Block(SelectedUsersViewModel model)
+        public async Task<IActionResult> Block(SelectedUsersViewModel model)
         {
             accountService.BlockById(model.Ids);
-            var userId = int.Parse(HttpContext.User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value);
+            var userId = GetUserId();
             if (model.Ids.Contains(userId))
             {
+                await LogoutWithContext();
                 return RedirectToAction(nameof(Login));
             }
             return RedirectToAction(nameof(Index));
@@ -121,15 +119,47 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete()
+        public async Task<IActionResult> Delete(SelectedUsersViewModel model)
         {
+            accountService.DeleteById(model.Ids);
+            var userId = GetUserId();
+            if (model.Ids.Contains(userId))
+            {
+                await LogoutWithContext();
+                return RedirectToAction(nameof(Login));
+            }
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        public IActionResult DeleteUnverified()
+        public async Task<IActionResult> DeleteUnverified()
         {
+            accountService.DeleteUnverified();
+            var userId = GetUserId();
+            if (accountService.GetUserById(userId) is null)
+            {
+                await LogoutWithContext();
+                return RedirectToAction(nameof(Login));
+            }
             return RedirectToAction(nameof(Index));
+        }
+
+        private Task LoginWithContext(int id)
+        {
+            Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, id.ToString())];
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+            return HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+        }
+
+        private Task LogoutWithContext()
+        {
+            return HttpContext.SignOutAsync();
+        }
+
+        private int GetUserId()
+        {
+            return int.Parse(HttpContext.User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value);
         }
     }
 }
