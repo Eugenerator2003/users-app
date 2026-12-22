@@ -32,11 +32,11 @@ namespace UsersApp.WebApp.ViewModels
                 }
                 if (IsVerified)
                 {
-                    return "Verified";
+                    return "Active";
                 }
                 else
                 {
-                    return "Active";
+                    return "Unverified";
                 }
             }
         }
