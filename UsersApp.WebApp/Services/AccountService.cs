@@ -108,6 +108,24 @@ namespace UsersApp.WebApp.Services
             db.SaveChanges();
         }
 
+        public void DeleteById(int id)
+        {
+            var user = GetUser(id);
+            if (user != null)
+            {
+                db.Users.Remove(user);
+            }
+        }
+
+        public void DeleteById(IEnumerable<int> ids)
+        {
+            foreach (var u in GetUsers(ids))
+            {
+                db.Users.Remove(u);
+            }
+            db.SaveChanges();
+        }
+
         private User? GetUser(int id)
         {
             return db.Users.FirstOrDefault(u => u.Id == id);
