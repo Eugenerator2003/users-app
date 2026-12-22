@@ -99,7 +99,7 @@ namespace UsersApp.WebApp.Services
             db.SaveChanges();
         }
 
-        public void UblockById(IEnumerable<int> ids)
+        public void UnblockById(IEnumerable<int> ids)
         {
             foreach (var u in GetUsers(ids))
             {

@@ -24,7 +24,7 @@
         {
             <tr>
                 <td>
-                    <input type="checkbox" form="select-id" name="id" value="@u.Id"/>
+                    <input type="checkbox" form="select-id" name="ids" value="@u.Id"/>
                 </td>
                 <td>
                     @u.Name
@@ -36,7 +36,7 @@
                     @u.Status
                 </td>
                 <td>
-                    @if (u.LastLogin != new DateTime())
+                    @if (u.LastLogin != default(DateTime))
                     {
                         @u.LastLogin
                     }

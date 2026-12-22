@@ -102,14 +102,21 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Block()
+        public IActionResult Block(SelectedUsersViewModel model)
         {
+            accountService.BlockById(model.Ids);
+            var userId = int.Parse(HttpContext.User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value);
+            if (model.Ids.Contains(userId))
+            {
+                return RedirectToAction(nameof(Login));
+            }
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        public IActionResult Unblock()
+        public IActionResult Unblock(SelectedUsersViewModel model)
         {
+            accountService.UnblockById(model.Ids);
             return RedirectToAction(nameof(Index));
         }
 
