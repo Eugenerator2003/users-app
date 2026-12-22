@@ -77,5 +77,45 @@ namespace UsersApp.WebApp.Services
                 .Take(pageSize);
             return new PaginationResult<User>(users.ToArray(), page, pageSize, total);
         }
+
+        public void BlockById(int id)
+        {
+            GetUser(id)?.IsBlocked = true;
+            db.SaveChanges();
+        }
+
+        public void BlockById(IEnumerable<int> ids)
+        {
+            foreach (var u in GetUsers(ids))
+            {
+                u.IsBlocked = true;
+            }
+            db.SaveChanges();
+        }
+
+        public void UnblockById(int id)
+        {
+            GetUser(id)?.IsBlocked = false;
+            db.SaveChanges();
+        }
+
+        public void UblockById(IEnumerable<int> ids)
+        {
+            foreach (var u in GetUsers(ids))
+            {
+                u.IsBlocked = false;
+            }
+            db.SaveChanges();
+        }
+
+        private User? GetUser(int id)
+        {
+            return db.Users.FirstOrDefault(u => u.Id == id);
+        }
+
+        private IQueryable<User> GetUsers(IEnumerable<int> ids)
+        {
+            return db.Users.Where(u => ids.Contains(u.Id));
+        }
     }
 }
