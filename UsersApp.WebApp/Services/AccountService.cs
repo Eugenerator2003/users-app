@@ -56,5 +56,24 @@ namespace UsersApp.WebApp.Services
             }
             return user;
         }
+
+        public PaginationResult<User> GetUsersByPage(int page, int pageSize)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(page);
+            ArgumentOutOfRangeException.ThrowIfNegative(pageSize);
+            if (page == 0)
+            {
+                page = 1;
+            }
+            IQueryable<User> users = db
+                .Users
+                .OrderByDescending(u => u.LastLogin)
+                .ThenByDescending(u => u.Name);
+            var total = users.Count();
+            users = users
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize);
+            return new PaginationResult<User>(users.ToArray(), page, page, total);
+        }
     }
 }
