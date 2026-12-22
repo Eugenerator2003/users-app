@@ -81,9 +81,48 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(int page, int pageSize = 20)
         {
-            return View();
+            var pageResult = accountService.GetUsersByPage(page, pageSize);
+            var model = new IndexViewModel();
+            model.PageUsers = pageResult
+                .Items
+                .Select(u => new UserViewModel()
+                {
+                    Id = u.Id,
+                    Email = u.Email,
+                    Name = u.Name,
+                    IsBlocked = u.IsBlocked,
+                    IsVerified = u.IsVerified,
+                    LastLogin = u.LastLogin,
+                })
+                .ToList();
+            model.Pagination = new PaginationViewModel(pageResult.Page, pageResult.PageSize, pageResult.TotalItems);
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Block()
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public IActionResult Unblock()
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public IActionResult Delete()
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public IActionResult DeleteUnverified()
+        {
+            return RedirectToAction(nameof(Index));
         }
     }
 }

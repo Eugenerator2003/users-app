@@ -1,0 +1,65 @@
+﻿@model IndexViewModel
+
+<div>
+    <form id="select-id" asp-controller="Account">
+        <input type="submit" asp-action="Block" value="Block" class="btn btn-primary"/>
+        <input type="submit" asp-action="Unblock" value="Unblock" class="btn btn-primary"/>
+        <input type="submit" asp-action="Delete" value="Detele" class="btn btn-danger"/>
+        <input type="submit" asp-action="DeleteUnverified" value="Delete unverified" class="btn btn-danger"/>
+    </form>
+</div>
+
+<table class="table table-striped">
+    <thead class="thead">
+        <tr>
+            <td></td>
+            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Name)</td>
+            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Email)</td>
+            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Status)</td>
+            <td>@Html.DisplayNameFor(x => x.PageUsers[0].LastLogin)</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var u in Model.PageUsers)
+        {
+            <tr>
+                <td>
+                    <input type="checkbox" form="select-id" name="id" value="@u.Id"/>
+                </td>
+                <td>
+                    @u.Name
+                </td>
+                <td>
+                    @u.Email
+                </td>
+                <td>
+                    @u.Status
+                </td>
+                <td>
+                    @if (u.LastLogin != new DateTime())
+                    {
+                        @u.LastLogin
+                    }
+                    else
+                    {
+                        @("Never logged in")
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    @if(Model.Pagination.HasPreviousPage())
+    {
+       <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page - 1)">Previous page</a> 
+    }
+    <span class="btn btn-secondary disabled">
+        Page @Model.Pagination.Page
+    </span>
+    @if (Model.Pagination.HasNextPage())
+    {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page + 1)">Next page</a>
+    }
+</nav>
