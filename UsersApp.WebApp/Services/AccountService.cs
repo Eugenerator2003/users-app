@@ -126,6 +126,15 @@ namespace UsersApp.WebApp.Services
             db.SaveChanges();
         }
 
+        public void DeleteUnverified()
+        {
+            foreach(var u in db.Users.Where(u => !u.IsVerified))
+            {
+                db.Users.Remove(u);
+            }
+            db.SaveChanges();
+        }
+
         private User? GetUser(int id)
         {
             return db.Users.FirstOrDefault(u => u.Id == id);
