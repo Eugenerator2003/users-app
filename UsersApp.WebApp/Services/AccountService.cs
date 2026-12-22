@@ -8,14 +8,19 @@ namespace UsersApp.WebApp.Services
     public class AccountService
     {
         private readonly ApplicationDbContext db;
+
         private readonly PasswordHasher<User> hasher;
+
         private readonly IEmailVerifier verifier;
 
-        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier)
+        private readonly BlockedIdCollection blocked;
+
+        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier, BlockedIdCollection blocked)
         {
             this.db = db;
             this.hasher = hasher;
             this.verifier = verifier;
+            this.blocked = blocked;
         }
 
         public bool RegisterUser(string name, string email, string password)
@@ -97,15 +102,23 @@ namespace UsersApp.WebApp.Services
         {
             GetUser(id)?.IsBlocked = false;
             db.SaveChanges();
+            blocked.Unblock(id.ToString());
         }
 
         public void UnblockById(IEnumerable<int> ids)
         {
+            ArgumentNullException.ThrowIfNull(ids);
+            var users = new List<User>();
             foreach (var u in GetUsers(ids))
             {
                 u.IsBlocked = false;
+                users.Add(u);
             }
             db.SaveChanges();
+            foreach(var u in users)
+            {
+                blocked.Unblock(u.Id.ToString());
+            }
         }
 
         public void DeleteById(int id)
@@ -119,6 +132,7 @@ namespace UsersApp.WebApp.Services
 
         public void DeleteById(IEnumerable<int> ids)
         {
+            ArgumentNullException.ThrowIfNull(ids);
             foreach (var u in GetUsers(ids))
             {
                 db.Users.Remove(u);
