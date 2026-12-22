@@ -105,7 +105,6 @@ namespace UsersApp.WebApp.Controllers
             var userId = GetUserId();
             if (model.Ids.Contains(userId))
             {
-                await LogoutWithContext();
                 return RedirectToAction(nameof(Login));
             }
             return RedirectToAction(nameof(Index));
@@ -125,7 +124,6 @@ namespace UsersApp.WebApp.Controllers
             var userId = GetUserId();
             if (model.Ids.Contains(userId))
             {
-                await LogoutWithContext();
                 return RedirectToAction(nameof(Login));
             }
             return RedirectToAction(nameof(Index));
@@ -138,7 +136,6 @@ namespace UsersApp.WebApp.Controllers
             var userId = GetUserId();
             if (accountService.GetUserById(userId) is null)
             {
-                await LogoutWithContext();
                 return RedirectToAction(nameof(Login));
             }
             return RedirectToAction(nameof(Index));
