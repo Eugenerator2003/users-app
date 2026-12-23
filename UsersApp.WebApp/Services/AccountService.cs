@@ -13,14 +13,11 @@ namespace UsersApp.WebApp.Services
 
         private readonly IEmailVerifier verifier;
 
-        private readonly BlockedIdCollection blocked;
-
-        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier, BlockedIdCollection blocked)
+        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier)
         {
             this.db = db;
             this.hasher = hasher;
             this.verifier = verifier;
-            this.blocked = blocked;
         }
 
         public bool RegisterUser(string name, string email, string password)

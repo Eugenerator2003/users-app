@@ -4,12 +4,10 @@ namespace UsersApp.WebApp.Services
 {
     public class UsersService
     {
-        private readonly BlockedIdCollection blocked;
         private readonly ApplicationDbContext db;
 
-        public UsersService(BlockedIdCollection blocked, ApplicationDbContext db)
+        public UsersService(ApplicationDbContext db)
         {
-            this.blocked = blocked;
             this.db = db;
         }
 
@@ -51,23 +49,16 @@ namespace UsersApp.WebApp.Services
         {
             GetUser(id)?.IsBlocked = false;
             db.SaveChanges();
-            blocked.Unblock(id.ToString());
         }
 
         public void UnblockById(IEnumerable<int> ids)
         {
             ArgumentNullException.ThrowIfNull(ids);
-            var users = new List<User>();
             foreach (var u in GetUsers(ids))
             {
                 u.IsBlocked = false;
-                users.Add(u);
             }
             db.SaveChanges();
-            foreach (var u in users)
-            {
-                blocked.Unblock(u.Id.ToString());
-            }
         }
 
         public void DeleteById(int id)
@@ -77,6 +68,7 @@ namespace UsersApp.WebApp.Services
             {
                 db.Users.Remove(user);
             }
+            db.SaveChanges();
         }
 
         public void DeleteById(IEnumerable<int> ids)
