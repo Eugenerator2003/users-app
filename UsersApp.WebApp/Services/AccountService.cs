@@ -76,13 +76,24 @@ namespace UsersApp.WebApp.Services
             try
             {
                 db.SaveChanges();
-                db.SaveChanges();
             }
             catch (DbUpdateException)
             {
                 return false;
             }
             return true;
+        }
+
+        public bool ChangePassword(int userId, string oldPassword, string newPassword)
+        {
+            var user = GetUserById(userId);
+            if (user is not null && hasher.VerifyHashedPassword(user, user.PasswordHash, oldPassword) != PasswordVerificationResult.Failed)
+            {
+                user.PasswordHash = hasher.HashPassword(user, newPassword);
+                db.SaveChanges();
+                return true;
+            }
+            return false;
         }
     }
 }

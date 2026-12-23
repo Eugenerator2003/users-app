@@ -21,11 +21,14 @@ namespace UsersApp.WebApp.ViewModels
         [Compare(nameof(NewPassword), ErrorMessage = "Entered passwords don't match")]
         public string ConfirmPassword { get; set; }
 
+        public string StatusMessage { get; set; }
+
         public ChangePasswordViewModel()
         {
             OldPassword = string.Empty;
             NewPassword = string.Empty;
             ConfirmPassword = string.Empty;
+            StatusMessage = string.Empty;
         }
     }
 }

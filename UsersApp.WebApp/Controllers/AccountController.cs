@@ -104,6 +104,26 @@ namespace UsersApp.WebApp.Controllers
                 ModelState.AddModelError(nameof(model.Email), "Entered email is already in use");
                 return View(model);
             }
+            TempData["UpdateMessage"] = "Information has been successfully changed";
+            return RedirectToAction(nameof(About));
+        }
+
+        [HttpPost]
+        public IActionResult ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var id = HttpContext.GetParsedUserId()!.Value;
+            if (accountService.ChangePassword(id, model.OldPassword, model.NewPassword))
+            {
+                TempData["ChangePasswordErrorMessage"] = "Incorrect old password";
+            }
+            else
+            {
+                TempData["ChangePasswordSuccessMessage"] = "Password has been successfully changed";
+            }
             return RedirectToAction(nameof(About));
         }
 

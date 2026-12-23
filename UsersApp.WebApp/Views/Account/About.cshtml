@@ -1,10 +1,16 @@
 ﻿@model UserViewModel
 @{
     ViewData["Title"] = "About me";
+    var updateStatus = TempData["UpdateMessage"] ?? "";
+    var passwordChangeSuccess = TempData["ChangePasswordSuccessMessage"] ?? "";
+    var passwordModel = new ChangePasswordViewModel();
+    passwordModel.StatusMessage = TempData["ChangePasswordErrorMessage"]?.ToString() ?? "";
 }
 
 <h2>About me</h2>
-
+<h3 class="text-success">
+    @updateStatus
+</h3>
 <form asp-controller="Account" asp-action="About" method="post">
     <div asp-validation-summary="ModelOnly"></div>
 
@@ -25,10 +31,19 @@
 
 <h5 class="mt-3">Your profile status: @(Model.Status)</h5>
 
-<form asp-controller="Account" asp-action="Logout" method="post" class="mt-4">
-    <input type="submit" class="btn btn-danger" value="Logout"/>
-</form>
+<h2 class="mt-3">Change password</h2>
+<h3 class="text-success">
+    @passwordChangeSuccess
+</h3>
+<form asp-controller="Account" asp-action="ChangePassword" method="post">
+    <partial name="ChangePasswordFields" model="@passwordModel"></partial>
+        <button type="submit" class="btn btn-primary">Change password</button>
+    </form>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+    <form asp-controller="Account" asp-action="Logout" method="post" class="mt-4">
+        <input type="submit" class="btn btn-danger" value="Logout" />
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
