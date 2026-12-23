@@ -65,5 +65,24 @@ namespace UsersApp.WebApp.Services
         {
             return db.Users.FirstOrDefault(u => u.Id == id);
         }
+
+        public bool UpdateAccount(int userId, string email, string name)
+        {
+            var user = db.Users.First(u => u.Id == userId);
+            user.Email = email;
+            user.Name = name;
+            user.IsVerified = false;
+            verifier.SendEmailAsync(user);
+            try
+            {
+                db.SaveChanges();
+                db.SaveChanges();
+            }
+            catch (DbUpdateException)
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace UsersApp.WebApp.ViewModels
 {
@@ -7,9 +8,13 @@ namespace UsersApp.WebApp.ViewModels
         public int Id { get; set; }
 
         [DisplayName("Name")]
+        [Required(ErrorMessage = "Enter name")]
         public string Name { get; set; }
 
         [DisplayName("Email")]
+        [Required(ErrorMessage = "Enter email")]
+        [EmailAddress(ErrorMessage = "Invalid Email")]
+        [DataType(DataType.EmailAddress)]
         public string Email { get; set; }
 
         [DisplayName("Last login time")]

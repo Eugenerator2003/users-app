@@ -6,6 +6,7 @@ using System.Data.Common;
 using System.Security.Claims;
 using UsersApp.WebApp.Models;
 using UsersApp.WebApp.Services;
+using UsersApp.WebApp.Util;
 using UsersApp.WebApp.ViewModels;
 
 namespace UsersApp.WebApp.Controllers
@@ -14,9 +15,9 @@ namespace UsersApp.WebApp.Controllers
     {
         private readonly AccountService accountService;
 
-        public AccountController(AccountService service)
+        public AccountController(AccountService accountService)
         {
-            accountService = service;
+            this.accountService = accountService;
         }
 
         [HttpGet]
@@ -66,28 +67,44 @@ namespace UsersApp.WebApp.Controllers
                 model.StatusMessage = "Invalid email or password";
                 return View(model);
             }
-            await LoginWithContext(user.Id);
+            if (user.IsBlocked)
+            {
+                model.StatusMessage = "Your are blocked";
+                return View(model);
+            }
+            await HttpContext.Login(user.Id);
             return RedirectToUsersIndex();
         }
 
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
-            await LogoutWithContext();
+            await HttpContext.Logout();
             return RedirectToUsersIndex();
         }
 
-        private Task LoginWithContext(int id)
+        [HttpGet]
+        public IActionResult About()
         {
-            Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, id.ToString())];
-            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var principal = new ClaimsPrincipal(identity);
-            return HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            var user = accountService.GetUserById(HttpContext.GetParsedUserId()!.Value)!;
+            var model = new UserViewModel() { Name = user.Name, Email = user.Email, IsVerified = user.IsVerified };
+            return View(model);
         }
 
-        private Task LogoutWithContext()
+        [HttpPost]
+        public IActionResult About(UserViewModel model)
         {
-            return HttpContext.SignOutAsync();
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var id = HttpContext.GetParsedUserId()!.Value;
+            if (!accountService.UpdateAccount(id, model.Email, model.Name))
+            {
+                ModelState.AddModelError(nameof(model.Email), "Entered email is already in use");
+                return View(model);
+            }
+            return RedirectToAction(nameof(About));
         }
 
         private IActionResult RedirectToUsersIndex()
