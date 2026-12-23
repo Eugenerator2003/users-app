@@ -67,78 +67,14 @@ namespace UsersApp.WebApp.Controllers
                 return View(model);
             }
             await LoginWithContext(user.Id);
-            return RedirectToAction(nameof(Index));
+            return RedirectToUsersIndex();
         }
 
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
             await LogoutWithContext();
-            return RedirectToAction(nameof(Login));
-        }
-
-        [HttpGet]
-        public IActionResult Index(int page, int pageSize = 20)
-        {
-            var pageResult = accountService.GetUsersByPage(page, pageSize);
-            var model = new IndexViewModel();
-            model.PageUsers = pageResult
-                .Items
-                .Select(u => new UserViewModel()
-                {
-                    Id = u.Id,
-                    Email = u.Email,
-                    Name = u.Name,
-                    IsBlocked = u.IsBlocked,
-                    IsVerified = u.IsVerified,
-                    LastLogin = u.LastLogin,
-                })
-                .ToList();
-            model.Pagination = new PaginationViewModel(pageResult.Page, pageResult.PageSize, pageResult.TotalItems);
-            return View(model);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Block(SelectedUsersViewModel model)
-        {
-            accountService.BlockById(model.Ids);
-            var userId = GetUserId();
-            if (model.Ids.Contains(userId))
-            {
-                return RedirectToAction(nameof(Login));
-            }
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        public IActionResult Unblock(SelectedUsersViewModel model)
-        {
-            accountService.UnblockById(model.Ids);
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Delete(SelectedUsersViewModel model)
-        {
-            accountService.DeleteById(model.Ids);
-            var userId = GetUserId();
-            if (model.Ids.Contains(userId))
-            {
-                return RedirectToAction(nameof(Login));
-            }
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> DeleteUnverified()
-        {
-            accountService.DeleteUnverified();
-            var userId = GetUserId();
-            if (accountService.GetUserById(userId) is null)
-            {
-                return RedirectToAction(nameof(Login));
-            }
-            return RedirectToAction(nameof(Index));
+            return RedirectToUsersIndex();
         }
 
         private Task LoginWithContext(int id)
@@ -154,9 +90,9 @@ namespace UsersApp.WebApp.Controllers
             return HttpContext.SignOutAsync();
         }
 
-        private int GetUserId()
+        private IActionResult RedirectToUsersIndex()
         {
-            return int.Parse(HttpContext.User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value);
+            return RedirectToAction(nameof(UsersController.Index), nameof(UsersController).Replace("Controller", ""));
         }
     }
 }
