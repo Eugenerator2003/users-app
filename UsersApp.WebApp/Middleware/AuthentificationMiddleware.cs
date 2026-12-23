@@ -23,7 +23,7 @@ namespace UsersApp.WebApp.Middleware
             this.next = next;
         }
 
-        public async Task Invoke(HttpContext context, UsersService service)
+        public async Task Invoke(HttpContext context, AccountService service)
         {
             bool needRedirect = false;
             var path = context.Request.Path.Value;

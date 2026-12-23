@@ -60,5 +60,10 @@ namespace UsersApp.WebApp.Services
             }
             return user;
         }
+
+        public User? GetUserById(int id)
+        {
+            return db.Users.FirstOrDefault(u => u.Id == id);
+        }
     }
 }
