@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using UsersApp.WebApp.Services;
+using UsersApp.WebApp.Util;
 using UsersApp.WebApp.ViewModels;
 
 namespace UsersApp.WebApp.Controllers
@@ -39,11 +40,7 @@ namespace UsersApp.WebApp.Controllers
         public async Task<IActionResult> Block(SelectedUsersViewModel model)
         {
             service.BlockById(model.Ids);
-            var userId = GetUserId();
-            //if (model.Ids.Contains(userId))
-            //{
-            //    return RedirectToAction(nameof(Login));
-            //}
+            var userId = HttpContext.GetParsedUserId();
             return RedirectToAction(nameof(Index));
         }
 
@@ -58,11 +55,7 @@ namespace UsersApp.WebApp.Controllers
         public async Task<IActionResult> Delete(SelectedUsersViewModel model)
         {
             service.DeleteById(model.Ids);
-            var userId = GetUserId();
-            //if (model.Ids.Contains(userId))
-            //{
-            //    return RedirectToAction(nameof(Login));
-            //}
+            var userId = HttpContext.GetParsedUserId();
             return RedirectToAction(nameof(Index));
         }
 
@@ -70,17 +63,8 @@ namespace UsersApp.WebApp.Controllers
         public async Task<IActionResult> DeleteUnverified()
         {
             service.DeleteUnverified();
-            var userId = GetUserId();
-            //if (service.GetUserById(userId) is null)
-            //{
-            //    return RedirectToAction(nameof(Login));
-            //}
+            var userId = HttpContext.GetParsedUserId();
             return RedirectToAction(nameof(Index));
-        }
-
-        private int GetUserId()
-        {
-            return int.Parse(HttpContext.User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value);
         }
     }
 }

@@ -3,16 +3,17 @@ using System.Security.Claims;
 using UsersApp.WebApp.Controllers;
 using UsersApp.WebApp.Models;
 using UsersApp.WebApp.Services;
+using UsersApp.WebApp.Util;
 
 namespace UsersApp.WebApp.Middleware
 {
     public class AuthentificationMiddleware
-    {   
+    {
         private static bool IsBaseAccountPages(string path)
         {
             return path.Equals("/") ||
-                   path.EndsWith(nameof(AccountController.Login)) || 
-                   path.EndsWith(nameof(AccountController.Register)) || 
+                   path.EndsWith(nameof(AccountController.Login)) ||
+                   path.EndsWith(nameof(AccountController.Register)) ||
                    path.EndsWith(nameof(AccountController.Verify));
         }
 
@@ -29,7 +30,7 @@ namespace UsersApp.WebApp.Middleware
             var path = context.Request.Path.Value;
             if (path is not null && !IsBaseAccountPages(path))
             {
-                var idStr = context.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+                var idStr = context.GetUserId();
                 if (idStr is not null && !blocked.IsBlocked(idStr) && int.TryParse(idStr, out var id))
                 {
                     var user = service.GetUserById(id);
