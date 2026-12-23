@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace UsersApp.WebApp.Util
 {
@@ -20,6 +22,19 @@ namespace UsersApp.WebApp.Util
             {
                 return null;
             }
+        }
+
+        public static async Task Login(this HttpContext context, int id)
+        {
+            Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, id.ToString())];
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+            await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+        }
+
+        public static Task Logout(this HttpContext context)
+        {
+            return context.SignOutAsync();
         }
     }
 }
