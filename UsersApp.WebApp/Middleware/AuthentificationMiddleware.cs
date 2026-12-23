@@ -10,7 +10,10 @@ namespace UsersApp.WebApp.Middleware
     {   
         private static bool IsBaseAccountPages(string path)
         {
-            return path.EndsWith(nameof(AccountController.Login)) || path.EndsWith(nameof(AccountController.Register)) || path.EndsWith(nameof(AccountController.Verify));
+            return path.Equals("/") ||
+                   path.EndsWith(nameof(AccountController.Login)) || 
+                   path.EndsWith(nameof(AccountController.Register)) || 
+                   path.EndsWith(nameof(AccountController.Verify));
         }
 
         private readonly RequestDelegate next;
@@ -20,7 +23,7 @@ namespace UsersApp.WebApp.Middleware
             this.next = next;
         }
 
-        public async Task Invoke(HttpContext context, AccountService service, BlockedIdCollection blocked)
+        public async Task Invoke(HttpContext context, UsersService service, BlockedIdCollection blocked)
         {
             bool needRedirect = false;
             var path = context.Request.Path.Value;
