@@ -1,10 +1,11 @@
 ﻿@model LoginViewModel
 
 @{
+    ViewData["Title"] = "Sign in";
     var registerMessage = TempData["RegisterMessage"];
 }
 
-<h2>Register</h2>
+<h2>Login</h2>
 
 <form asp-controller="Account" asp-action="Login" method="post">
     <div asp-validation-summary="ModelOnly"></div>
