@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using System.Globalization;
 using System.Security.Claims;
 using UsersApp.WebApp.Controllers;
 using UsersApp.WebApp.Models;
@@ -9,11 +10,19 @@ namespace UsersApp.WebApp.Middleware
 {
     public class AuthentificationMiddleware
     {
+        private static readonly CultureInfo culture = CultureInfo.InvariantCulture;
+
         private static bool IsBaseAccountPages(string path)
         {
-            return path.EndsWith(nameof(AccountController.Login)) ||
-                   path.EndsWith(nameof(AccountController.Register)) ||
-                   path.EndsWith(nameof(AccountController.Verify));
+            var culture = CultureInfo.InvariantCulture;
+            return IsEndsWith(path, nameof(AccountController.Login)) ||
+                   IsEndsWith(path, nameof(AccountController.Register)) ||
+                   IsEndsWith(path, nameof(AccountController.Verify));
+        }
+
+        private static bool IsEndsWith(string path, string endWidth)
+        {
+            return path.EndsWith(endWidth, ignoreCase: true, culture);
         }
 
         private readonly RequestDelegate next;
