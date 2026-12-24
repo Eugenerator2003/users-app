@@ -2,45 +2,43 @@
 
 @{
     ViewData["Title"] = "Sign in";
-    var registerMessage = TempData["RegisterMessage"];
+    var registerMessage = TempData["RegisterMessage"] ?? "";
 }
 
-<h2>Login</h2>
+<div class="d-flex flex-column align-items-center mt-5 w-100">
+    <h2>Login</h2>
 
-<form asp-controller="Account" asp-action="Login" method="post">
-    <div asp-validation-summary="ModelOnly"></div>
+    <form asp-controller="Account" asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly"></div>
 
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="Password" class="form-label"></label>
-        <input asp-for="Password" class="form-control" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Login</button>
-</form>
+        <div class="d-flex flex-column align-items-center">
+            <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+    </form>
 
-<div class="text-success">
-    @if (registerMessage is not null)
-    {
+    <h3 class="text-success">
         @registerMessage
-    }
-</div>
+    </h3>
 
-<div class="text-danger mt-2">
-    @if (Model?.StatusMessage is not null)
-    {
-        @Model.StatusMessage
-    }
-</div>
+    <div class="text-danger mt-2">
+        @Model?.StatusMessage
+    </div>
 
-<div>
-    <a asp-controller="Account" asp-action="Register">Register a new account</a>
+    <div>
+        <a asp-controller="Account" asp-action="Register">Register a new account</a>
+    </div>
 </div>
 
 @section Scripts {

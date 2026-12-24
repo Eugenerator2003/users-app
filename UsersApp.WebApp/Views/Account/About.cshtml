@@ -7,6 +7,7 @@
     passwordModel.StatusMessage = TempData["ChangePasswordErrorMessage"]?.ToString() ?? "";
 }
 
+
 <h2>About me</h2>
 <h3 class="text-success">
     @updateStatus
@@ -14,13 +15,13 @@
 <form asp-controller="Account" asp-action="About" method="post">
     <div asp-validation-summary="ModelOnly"></div>
 
-    <div class="mb-3">
+    <div class="mb-2">
         <label asp-for="Name" class="form-label"></label>
         <input asp-for="Name" class="form-control" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
+    <div class="mb-2">
         <label asp-for="Email" class="form-label"></label>
         <input asp-for="Email" class="form-control" />
         <span asp-validation-for="Email" class="text-danger"></span>
