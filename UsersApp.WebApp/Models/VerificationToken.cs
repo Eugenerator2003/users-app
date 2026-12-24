@@ -1,28 +1,13 @@
 ﻿namespace UsersApp.WebApp.Models
 {
-    public class VerificationToken
+    public class VerificationToken : UserToken
     {
-        public int Id { get; set; }
-
-        public int UserId { get; set; }
-
-        public Guid Token { get; set; }
-
-        public DateTime Expires { get; set; }
-
-        public User? User { get; set; }
-
-        public VerificationToken(int id, int userId, Guid token, DateTime creationTime)
-        {
-            Id = id;
-            UserId = userId;
-            Token = token;
-            Expires = creationTime;
-        }
-
         public VerificationToken()
         {
-            
+        }
+
+        public VerificationToken(int id, int userId, Guid token, DateTime creationTime) : base(id, userId, token, creationTime)
+        {
         }
 
         public override bool Equals(object? obj)
