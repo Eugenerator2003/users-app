@@ -2,12 +2,14 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Data.Common;
 using System.Security.Claims;
 using UsersApp.WebApp.Models;
 using UsersApp.WebApp.Services;
 using UsersApp.WebApp.Util;
 using UsersApp.WebApp.ViewModels;
+using UsersApp.WebApp.ViewModels.Account;
 
 namespace UsersApp.WebApp.Controllers
 {
@@ -38,7 +40,7 @@ namespace UsersApp.WebApp.Controllers
                 ModelState.AddModelError(nameof(model.Email), "Entered email is already in use");
                 return View(model);
             }
-            TempData["RegisterMessage"] = "You have successfully registered. Please verify your account using the link sent to your email inbox.";
+            TempData["LoginPageMessage"] = "You have successfully registered. Please verify your account using the link sent to your email inbox.";
             return RedirectToAction(nameof(Login));
         }
 
@@ -57,7 +59,7 @@ namespace UsersApp.WebApp.Controllers
             }
             if (accountService.Verify(model.Token))
             {
-                TempData["RegisterMessage"] = "You have successfully verified your email.";
+                TempData["LoginPageMessage"] = "You have successfully verified your email.";
                 return RedirectToAction(nameof(Login));
             }
             else

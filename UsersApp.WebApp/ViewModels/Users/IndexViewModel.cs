@@ -1,4 +1,4 @@
-﻿namespace UsersApp.WebApp.ViewModels
+﻿namespace UsersApp.WebApp.ViewModels.Users
 {
     public class IndexViewModel
     {

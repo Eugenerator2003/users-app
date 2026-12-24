@@ -3,6 +3,7 @@ using System.Security.Claims;
 using UsersApp.WebApp.Services;
 using UsersApp.WebApp.Util;
 using UsersApp.WebApp.ViewModels;
+using UsersApp.WebApp.ViewModels.Users;
 
 namespace UsersApp.WebApp.Controllers
 {

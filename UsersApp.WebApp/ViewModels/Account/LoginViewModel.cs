@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Reflection.Metadata;
 
-namespace UsersApp.WebApp.ViewModels
+namespace UsersApp.WebApp.ViewModels.Account
 {
     public class LoginViewModel
     {

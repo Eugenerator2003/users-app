@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace UsersApp.WebApp.ViewModels
+namespace UsersApp.WebApp.ViewModels.Account
 {
     public class ChangePasswordViewModel
     {
