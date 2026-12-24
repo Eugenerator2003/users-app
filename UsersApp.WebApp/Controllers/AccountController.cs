@@ -166,6 +166,44 @@ namespace UsersApp.WebApp.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        public IActionResult VerifyForgotPassword(string token)
+        {
+            return View(new VerificationViewModel() { Token = token, IsBroken = false });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> VerifyForgotPassword(VerifyForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(new VerifyForgotPasswordViewModel() { IsBroken = true });
+            }
+            var user = accountService.VerifyUserWithForgottenPassword(model.Token);
+            if (user is not null)
+            {
+                await HttpContext.Login(user.Id);
+                return RedirectToAction(nameof(Login));
+            }
+            else
+            {
+                model.IsBroken = true;
+                return View(model);
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ChangePasswordAfterForgot()
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ChangePasswordAfterForgot(object o)
+        {
+            throw new NotImplementedException();
+        }
+
         private IActionResult RedirectToUsersIndex()
         {
             return RedirectToAction(nameof(UsersController.Index), nameof(UsersController).Replace("Controller", ""));
