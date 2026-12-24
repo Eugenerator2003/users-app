@@ -4,15 +4,15 @@ using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.EntityFrameworkCore;
 using MimeKit;
+using System.Net.Security;
+using UsersApp.WebApp.Controllers;
 using UsersApp.WebApp.Models;
 
 namespace UsersApp.WebApp.Services
 {
-    public class SmptEmailVerifier : IEmailVerifier, IDisposable
+    public class SmtpEmailVerifier : IEmailVerifier
     {
         private readonly ApplicationDbContext db;
-
-        private readonly SmtpClient client;
 
         private readonly string fromEmail;
 
@@ -22,9 +22,8 @@ namespace UsersApp.WebApp.Services
 
         private readonly string password;
 
-        public SmptEmailVerifier(ApplicationDbContext db, string host, string fromEmail, string smtpServer, string password)
+        public SmtpEmailVerifier(ApplicationDbContext db, string host, string fromEmail, string smtpServer, string password)
         {
-            client = new SmtpClient();
             this.db = db;
             this.fromEmail = fromEmail;
             this.host = host;
@@ -61,12 +60,6 @@ namespace UsersApp.WebApp.Services
             return result;
         }
 
-        public void Dispose()
-        {
-            client.Dispose();
-            GC.SuppressFinalize(this);
-        }
-
         private VerificationToken CreateVerificationToken(User user)
         {
             var token = new VerificationToken()
@@ -92,16 +85,27 @@ namespace UsersApp.WebApp.Services
 
         private async Task Send(MimeMessage message)
         {
-            await client.ConnectAsync(smtpServer, 587, SecureSocketOptions.StartTls);
-            await client.AuthenticateAsync(fromEmail, password);
-            await client.SendAsync(message);
-            await client.DisconnectAsync(true);
+            try
+            {
+                using var client = new SmtpClient();
+                client.CheckCertificateRevocation = false;
+
+                await client.ConnectAsync(smtpServer, 465, SecureSocketOptions.SslOnConnect);
+                await client.AuthenticateAsync(fromEmail, password);
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+            }
+            catch
+            {
+                throw;
+            }
         }
 
         private string GetMessage(VerificationToken token)
         {
+            var link = $"https://{host}/{nameof(AccountController).Replace("Controller", "")}/{nameof(AccountController.Verify)}?token={token.Token}";
             return "Hello! Thank you for registering in our app. Please follow the link to verify your account: " +
-                   $"<a href=\"{host}account/verify?token={token.Token}\">Verify</a>";
+                   $"<a href=\"{link}\">verify</a>";
         }
     }
 }
