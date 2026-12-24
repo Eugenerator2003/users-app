@@ -42,10 +42,29 @@ namespace UsersApp.WebApp.Controllers
             return RedirectToAction(nameof(Login));
         }
 
-        [HttpPost]
+        [HttpGet]
         public IActionResult Verify(string token)
         {
-            throw new NotImplementedException();
+            return View(new VerificationViewModel() { Token = token, IsBroken = false });
+        }
+
+        [HttpPost]
+        public IActionResult Verify(VerificationViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(new VerificationViewModel() { IsBroken = true });
+            }
+            if (accountService.Verify(model.Token))
+            {
+                TempData["RegisterMessage"] = "You have successfully verified your email.";
+                return RedirectToAction(nameof(Login));
+            }
+            else
+            {
+                model.IsBroken = true;
+                return View(model);
+            }
         }
 
         [HttpGet]

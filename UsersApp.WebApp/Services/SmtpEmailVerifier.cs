@@ -50,7 +50,7 @@ namespace UsersApp.WebApp.Services
             if (verifyToken != null)
             {
                 db.VerificationTokens.Remove(verifyToken);
-                if (verifyToken.Expires < DateTime.Now)
+                if (verifyToken.Expires > DateTime.Now)
                 {
                     verifyToken.User!.IsVerified = true;
                     result = true;

@@ -1,0 +1,27 @@
+﻿@model VerificationViewModel
+@{
+    ViewData["Title"] = "Email verification";
+}
+
+<div class="d-flex flex-column align-items-center mt-5">
+    <div>
+        <h2 class="mb-3">Email verification</h2>
+    </div>
+    <div>
+        <form asp-controller="Account" asp-action="Verify" method="post">
+            <input type="text" id="token" name="token" value="@Model.Token" class="d-none" />
+            <input type="submit" value="Verify account" class="btn btn-primary"
+            @if (Model.IsBroken)
+            {
+                @("disabled")
+            }
+            />
+        </form>
+    </div>
+    @if (Model.IsBroken)
+    {
+        <h5 class="text-danger mt-4">
+            Invalid or expired verification token
+        </h5>
+    }
+</div>

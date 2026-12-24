@@ -95,5 +95,10 @@ namespace UsersApp.WebApp.Services
             }
             return false;
         }
+
+        public bool Verify(string token)
+        {
+            return verifier.Verify(token);
+        }
     }
 }
