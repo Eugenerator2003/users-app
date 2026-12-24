@@ -17,7 +17,9 @@ namespace UsersApp.WebApp.Middleware
             var culture = CultureInfo.InvariantCulture;
             return IsEndsWith(path, nameof(AccountController.Login)) ||
                    IsEndsWith(path, nameof(AccountController.Register)) ||
-                   IsEndsWith(path, nameof(AccountController.Verify));
+                   IsEndsWith(path, nameof(AccountController.Verify)) ||
+                   IsEndsWith(path, nameof(AccountController.ForgotPassword)) ||
+                   IsEndsWith(path, nameof(AccountController.ChangePasswordAfterForgot));
         }
 
         private static bool IsEndsWith(string path, string endWidth)
