@@ -36,7 +36,7 @@ namespace UsersApp.WebApp.Services
             {
                 return false;
             }
-            verifier.SendEmailAsync(user);
+            verifier.SendVerificationEmailAsync(user);
             return true;
         }
 
@@ -69,13 +69,17 @@ namespace UsersApp.WebApp.Services
         public bool UpdateAccount(int userId, string email, string name)
         {
             var user = db.Users.First(u => u.Id == userId);
+            var emailChanged = user.Email != email;
             user.Email = email;
             user.Name = name;
             user.IsVerified = false;
-            verifier.SendEmailAsync(user);
             try
             {
                 db.SaveChanges();
+                if (emailChanged)
+                {
+                    verifier.SendVerificationEmailAsync(user);
+                }
             }
             catch (DbUpdateException)
             {
@@ -96,9 +100,23 @@ namespace UsersApp.WebApp.Services
             return false;
         }
 
+        public void SendForgotPasswordMessage(string email)
+        {
+            var user = db.Users.FirstOrDefault(u => u.Email == email.ToLower());
+            if (user is not null)
+            {
+                verifier.SendForgotPasswordEmailAsync(user);
+            }
+        }
+
         public bool Verify(string token)
         {
-            return verifier.Verify(token);
+            return verifier.VerifyUserAccount(token);
+        }
+
+        public User? VerifyUserWithForgottenPassword(string token)
+        {
+            return verifier.VerifyForgotPassword(token);
         }
     }
 }
