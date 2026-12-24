@@ -4,8 +4,12 @@ namespace UsersApp.WebApp.Services
 {
     public interface IEmailVerifier
     {
-        Task SendEmailAsync(User user);
+        Task SendVerificationEmailAsync(User user);
 
-        bool Verify(string token);
+        Task SendForgotPasswordEmailAsync(User user);
+
+        bool VerifyUserAccount(string token);
+
+        bool VerifyForgotPassword(string token);
     }
 }
