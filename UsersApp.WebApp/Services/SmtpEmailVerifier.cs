@@ -14,28 +14,25 @@ namespace UsersApp.WebApp.Services
     {
         private readonly ApplicationDbContext db;
 
-        private readonly string fromEmail;
-
         private readonly string host;
 
-        private readonly string smtpServer;
+        private readonly string fromEmail;
 
-        private readonly string password;
+        private readonly SmtpEmailSender sender;
 
-        public SmtpEmailVerifier(ApplicationDbContext db, string host, string fromEmail, string smtpServer, string password)
+        public SmtpEmailVerifier(ApplicationDbContext db, string fromEmail, string host, SmtpEmailSender sender)
         {
             this.db = db;
-            this.fromEmail = fromEmail;
             this.host = host;
-            this.smtpServer = smtpServer;
-            this.password = password;
+            this.sender = sender;
+            this.fromEmail = fromEmail;
         }
 
         public Task SendEmailAsync(User user)
         {
             var token = CreateVerificationToken(user);
             var message = GenerateMessage(user, token);
-            return Send(message);
+            return sender.SendAsync(message);
         }
 
         public bool Verify(string token)
@@ -81,24 +78,6 @@ namespace UsersApp.WebApp.Services
             email.Subject = "Email verification";
             email.Body = new TextPart("html") { Text = GetMessage(token) };
             return email;
-        }
-
-        private async Task Send(MimeMessage message)
-        {
-            try
-            {
-                using var client = new SmtpClient();
-                client.CheckCertificateRevocation = false;
-
-                await client.ConnectAsync(smtpServer, 465, SecureSocketOptions.SslOnConnect);
-                await client.AuthenticateAsync(fromEmail, password);
-                await client.SendAsync(message);
-                await client.DisconnectAsync(true);
-            }
-            catch
-            {
-                throw;
-            }
         }
 
         private string GetMessage(VerificationToken token)
