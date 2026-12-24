@@ -148,6 +148,24 @@ namespace UsersApp.WebApp.Controllers
             return RedirectToAction(nameof(About));
         }
 
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View(new RememberPasswordViewModel());
+        }
+
+        [HttpPost]
+        public IActionResult ForgotPassword(RememberPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            accountService.SendForgotPasswordMessage(model.Email);
+            TempData["LoginPageMessage"] = "A link to change your password has been sent to the provided email address.";
+            return View(model);
+        }
+
         private IActionResult RedirectToUsersIndex()
         {
             return RedirectToAction(nameof(UsersController.Index), nameof(UsersController).Replace("Controller", ""));
