@@ -10,12 +10,14 @@
     <div>
         <form asp-controller="Account" asp-action="Verify" method="post">
             <input type="text" id="token" name="token" value="@Model.Token" class="d-none" />
-            <input type="submit" value="Verify account" class="btn btn-primary"
-            @if (Model.IsBroken)
-            {
-                @("disabled")
-            }
-            />
+            <div class="d-flex flex-column align-items-center">
+                <input type="submit" value="Verify reset password" class="btn btn-primary"
+                @if (Model.IsBroken)
+                {
+                    @("disabled")
+                }
+                />
+            </div>
         </form>
     </div>
     @if (Model.IsBroken)

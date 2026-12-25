@@ -169,7 +169,7 @@ namespace UsersApp.WebApp.Controllers
         [HttpGet]
         public IActionResult VerifyForgotPassword(string token)
         {
-            return View(new VerificationViewModel() { Token = token, IsBroken = false });
+            return View(new VerifyForgotPasswordViewModel { Token = token, IsBroken = false });
         }
 
         [HttpPost]
@@ -183,7 +183,7 @@ namespace UsersApp.WebApp.Controllers
             if (user is not null)
             {
                 await HttpContext.Login(user.Id);
-                return RedirectToAction(nameof(Login));
+                return RedirectToAction(nameof(ResetPassword));
             }
             else
             {
