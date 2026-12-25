@@ -90,7 +90,7 @@ namespace UsersApp.WebApp.Controllers
             }
             if (user.IsBlocked)
             {
-                model.StatusMessage = "Your are blocked";
+                model.StatusMessage = "You are blocked";
                 return View(model);
             }
             await HttpContext.Login(user.Id);
