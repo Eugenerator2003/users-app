@@ -1,0 +1,28 @@
+USE users_app;
+
+INSERT INTO users (name, email, last_login, password_hash, is_verified, is_blocked) VALUES
+('Liam Smith', 'liam.smith@example.com', '2026-12-24 18:15:00', '$2b$12$R8vK3pL9mN2qW5xZ1cV4b.7mQ9wE2rT4yU6iO8pA1sD3fG5hJ7kL/', true, false),
+('Olivia Johnson', 'olivia.johnson@example.com', '2026-12-25 09:42:11', '$2b$12$A1sD4fG7hJ0kL3zX6cV9bN/mQ5wE8rT1yU4iO7pA0sD3fG6hJ9kL.', true, false),
+('Noah Williams', 'noah.williams@example.com', '2026-12-23 21:05:33', '$2b$12$Q2wE5rT8yU1iO4pA7sD0fG3h.6kL9zX2cV5bN8mQ1wE4rT7yU0iO/', true, false),
+('Emma Brown', 'emma.brown@example.com', NULL, '$2b$12$Z3xC6vB9nM2aS5dF8gH1jK4lP/oI0uY3tR6eW9qQ2zX5cV8bN1mM.', false, false),
+('Oliver Jones', 'oliver.jones@example.com', '2026-12-10 11:20:45', '$2b$12$P4oI7uY0tR3eW6qA9sD2fG.hJ8kL1zX4cV7bN0mM3nB6vC9xZ2lK/', true, true),
+('Ava Garcia', 'ava.garcia@example.com', '2026-12-25 14:12:08', '$2b$12$L5kJ8hG1fD4sA7pO0iU3yT6rE/wQ2mN5bV8cX1zL4kJ7hG0fD3sA.', true, false),
+('Elijah Miller', 'elijah.miller@example.com', '2026-11-30 08:00:19', '$2b$12$M6nB9vC2xZ5aS8dF1gH4jK7lP0o.3uY6tR9eW2qQ5mN8bV1cX4zL/', false, false),
+('Sophia Davis', 'sophia.davis@example.com', '2026-12-22 16:48:52', '$2b$12$W7eR0tY3uI6oP9aS2dF5gH8jK1lZ/xC7vB0nM3qW6eR9tY2uI5oP.', true, false),
+('Lucas Rodriguez', 'lucas.rodriguez@example.com', NULL, '$2b$12$T8yU1iO4pA7sD0fG3hJ6kL9zX2cV5b.8mM1nB4vC7xZ0lK3jH6gF/', false, false),
+('Isabella Martinez', 'isabella.martinez@example.com', '2026-12-24 23:59:01', '$2b$12$Y9uI2oP5aS8dF1gH4jK7lZ0xC3vB6nM/qW2eR5tY8uI1oP4aS7dF.', true, false),
+('Mason Hernandez', 'mason.hernandez@example.com', '2026-12-19 13:14:15', '$2b$12$U0iO3pA6sD9fG2hJ5kL8zX1cV4bN7mM0q.3eR6tY9uI2oP5aS8dF/', true, false),
+('Mia Lopez', 'mia.lopez@example.com', '2026-12-01 10:05:44', '$2b$12$I1oP4aS7dF0gH3jK6lZ9xC2vB5nM8qW1eR/tY7uI0oP3aS6dF9gH.', false, true),
+('Ethan Gonzalez', 'ethan.gonzalez@example.com', '2026-12-25 17:30:22', '$2b$12$O2pA5sD8fG1hJ4kL7zX0cV3bN6mM9qW2eR5t.8uI1oP4aS7dF0gH/', true, false),
+('Amelia Wilson', 'amelia.wilson@example.com', '2026-12-21 19:22:10', '$2b$12$S3dF6gH9jK2lZ5xC8vB1nM4qW7eR0tY3uI6oP/aS2dF5gH8jK1lZ.', true, false),
+('James Anderson', 'james.anderson@example.com', NULL, '$2b$12$D4fG7hJ0kL3zX6cV9bN2mM5qW8eR1tY4uI7oP0a.3dF6gH9jK2lZ/', false, false),
+('Harper Thomas', 'harper.thomas@example.com', '2026-12-25 12:11:05', '$2b$12$F5gH8jK1lZ4xC7vB0nM3qW6eR9tY2uI5oP8aS1dF/gH7jK0lZ3xC.', true, false),
+('Benjamin Taylor', 'benjamin.taylor@example.com', '2026-12-15 07:45:30', '$2b$12$G6hJ9kL2zX5cV8bN1mM4qW7eR0tY3uI6oP9aS2dF5g.8jK1lZ4xC/', true, false),
+('Evelyn Moore', 'evelyn.moore@example.com', '2026-12-18 20:18:40', '$2b$12$H7jK0lZ3xC6vB9nM2qW5eR8tY1uI4oP7aS0dF3gH6jK/lZ2xC5vB.', false, false),
+('Henry Jackson', 'henry.jackson@example.com', '2026-12-24 15:03:27', '$2b$12$J8kL1zX4cV7bN0mM3qW6eR9tY2uI5oP8aS1dF4gH7jK0l.3xC6vB/', true, false),
+('Charlotte Martin', 'charlotte.martin@example.com', NULL, '$2b$12$K9lZ2xC5vB8nM1qW4eR7tY0uI3oP6aS9dF2gH5jK8lZ1xC/vB7nM.', false, false),
+('Alexander Lee', 'alexander.lee@example.com', '2026-12-20 11:55:19', '$2b$12$X0cV3bN6mM9qW2eR5tY8uI1oP4aS7dF0gH3jK6lZ9xC2vB.nM8qW/', true, true),
+('Abigail Perez', 'abigail.perez@example.com', '2026-12-25 19:01:48', '$2b$12$C1vB4nM7qW0eR3tY6uI9oP2aS5dF8gH1jK4lZ7xC0vB3nM6q/9eR.', true, false),
+('Daniel Thompson', 'daniel.thompson@example.com', '2026-12-12 16:40:00', '$2b$12$V2bN5mM8qW1eR4tY7uI0oP3aS6dF9gH2jK5lZ8xC1vB4nM7qW.eR/', false, false),
+('Emily White', 'emily.white@example.com', '2026-12-23 09:17:36', '$2b$12$B3nM6qW9eR2tY5uI8oP1aS4dF7gH0jK3lZ6xC9vB2nM5qW8eR1t/4', true, false),
+('Matthew Harris', 'matthew.harris@example.com', '2026-12-25 16:28:54', '$2b$12$N4mM7qW0eR3tY6uI9oP2aS5dF8gH1jK4lZ7xC0vB3nM6qW9eR2tY.', true, false);

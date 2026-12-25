@@ -32,5 +32,6 @@ user $APP_UID
 WORKDIR /app
 COPY --from=publish /app/publish .
 COPY ["./init_db.sql", "init_db.sql"]
+COPY ["./init_users.sql", "init_users.sql"]
 ENTRYPOINT ["dotnet", "UsersApp.WebApp.dll"]
 
