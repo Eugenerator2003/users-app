@@ -167,17 +167,12 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpGet]
-        public IActionResult VerifyForgotPassword(string token)
-        {
-            return View(new VerifyForgotPasswordViewModel { Token = token, IsBroken = false });
-        }
-
-        [HttpPost]
         public async Task<IActionResult> VerifyForgotPassword(VerifyForgotPasswordViewModel model)
         {
+            var loginModel = new LoginViewModel() { StatusMessage = "Invalid password reset token." };
             if (!ModelState.IsValid)
             {
-                return View(new VerifyForgotPasswordViewModel() { IsBroken = true });
+                return View(nameof(Login), loginModel);
             }
             var user = accountService.VerifyUserWithForgottenPassword(model.Token);
             if (user is not null)
@@ -185,11 +180,7 @@ namespace UsersApp.WebApp.Controllers
                 await HttpContext.Login(user.Id);
                 return RedirectToAction(nameof(ResetPassword));
             }
-            else
-            {
-                model.IsBroken = true;
-                return View(model);
-            }
+            return View(nameof(Login), loginModel);
         }
 
         [HttpGet]

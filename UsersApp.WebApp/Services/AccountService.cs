@@ -118,5 +118,19 @@ namespace UsersApp.WebApp.Services
         {
             return verifier.VerifyForgotPassword(token);
         }
+
+        public bool ResetPassword(int userId, string newPassword, string token)
+        {
+            var result = false;
+            var isRedeem = verifier.RemoveForgotPassword(token);
+            var user = GetUserById(userId);
+            if (isRedeem && user is not null)
+            {
+                user.PasswordHash = hasher.HashPassword(user, newPassword);
+                db.SaveChanges();
+                result = true;
+            }
+            return result;
+        }
     }
 }

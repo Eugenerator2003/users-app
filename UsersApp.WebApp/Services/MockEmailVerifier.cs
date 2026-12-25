@@ -4,6 +4,11 @@ namespace UsersApp.WebApp.Services
 {
     public class MockEmailVerifier : IEmailVerifier
     {
+        public bool RemoveForgotPassword(string token)
+        {
+            return false;
+        }
+
         public Task SendForgotPasswordEmailAsync(User user)
         {
             return Task.CompletedTask;
@@ -14,14 +19,14 @@ namespace UsersApp.WebApp.Services
             return Task.CompletedTask;
         }
 
-        public bool VerifyForgotPassword(string token)
+        public User? VerifyForgotPassword(string token)
         {
-            return true;
+            return null;
         }
 
         public bool VerifyUserAccount(string token)
         {
-            return true;
+            return false;
         }
     }
 }

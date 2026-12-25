@@ -53,14 +53,32 @@ namespace UsersApp.WebApp.Services
             var forgotPasswordToken = db.ForgotPasswordTokens.Include(t => t.User).FirstOrDefault(t => t.Token == guid);
             if (forgotPasswordToken != null)
             {
-                db.ForgotPasswordTokens.Remove(forgotPasswordToken);
                 if (forgotPasswordToken.Expires > DateTime.Now)
                 {
                     user = forgotPasswordToken.User;
                 }
-                db.SaveChanges();
             }
             return user;
+        }
+
+        public bool RemoveForgotPassword(string token)
+        {
+            ArgumentNullException.ThrowIfNullOrEmpty(token);
+            if (!Guid.TryParse(token, out var guid))
+            {
+                return false;
+            }
+            var forgotPasswordToken = db.ForgotPasswordTokens.Include(t => t.User).FirstOrDefault(t => t.Token == guid);
+            if (forgotPasswordToken != null)
+            {
+                db.ForgotPasswordTokens.Remove(forgotPasswordToken);
+                db.SaveChanges();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         public bool VerifyUserAccount(string token)
