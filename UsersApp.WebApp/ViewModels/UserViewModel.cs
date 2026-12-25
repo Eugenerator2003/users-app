@@ -18,7 +18,7 @@ namespace UsersApp.WebApp.ViewModels
         public string Email { get; set; }
 
         [DisplayName("Last login time")]
-        public DateTime LastLogin { get; set; }
+        public DateTime? LastLogin { get; set; }
 
         [DisplayName("Is verified")]
         public bool IsVerified { get; set; }
