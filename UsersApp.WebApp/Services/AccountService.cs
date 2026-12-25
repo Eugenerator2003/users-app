@@ -122,7 +122,7 @@ namespace UsersApp.WebApp.Services
         public bool ResetPassword(int userId, string newPassword, string token)
         {
             var result = false;
-            var isRedeem = verifier.RemoveForgotPassword(token);
+            var isRedeem = verifier.RedeemForgotPassword(token);
             var user = GetUserById(userId);
             if (isRedeem && user is not null)
             {

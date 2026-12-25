@@ -4,7 +4,7 @@ namespace UsersApp.WebApp.Services
 {
     public class MockEmailVerifier : IEmailVerifier
     {
-        public bool RemoveForgotPassword(string token)
+        public bool RedeemForgotPassword(string token)
         {
             return false;
         }

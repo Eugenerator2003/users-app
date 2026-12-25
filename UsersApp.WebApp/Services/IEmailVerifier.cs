@@ -12,6 +12,6 @@ namespace UsersApp.WebApp.Services
 
         User? VerifyForgotPassword(string token);
 
-        bool RemoveForgotPassword(string token);
+        bool RedeemForgotPassword(string token);
     }
 }

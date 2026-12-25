@@ -61,7 +61,7 @@ namespace UsersApp.WebApp.Services
             return user;
         }
 
-        public bool RemoveForgotPassword(string token)
+        public bool RedeemForgotPassword(string token)
         {
             ArgumentNullException.ThrowIfNullOrEmpty(token);
             if (!Guid.TryParse(token, out var guid))
