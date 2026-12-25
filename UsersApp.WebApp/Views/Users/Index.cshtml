@@ -5,29 +5,31 @@
 
 <div>
     <form id="select-id" asp-controller="Users" method="post">
-        <input type="submit" asp-action="Block" value="Block" class="btn btn-primary"/>
-        <input type="submit" asp-action="Unblock" value="Unblock" class="btn btn-primary"/>
-        <input type="submit" asp-action="Delete" value="Delete" class="btn btn-danger"/>
-        <input type="submit" asp-action="DeleteUnverified" value="Delete unverified" class="btn btn-danger"/>
+        <input type="submit" asp-action="Block" value="Block" class="btn btn-primary" />
+        <input type="submit" asp-action="Unblock" value="Unblock" class="btn btn-primary" />
+        <input type="submit" asp-action="Delete" value="Delete" class="btn btn-danger" />
+        <input type="submit" asp-action="DeleteUnverified" value="Delete unverified" class="btn btn-danger" />
     </form>
 </div>
 
 <table class="table table-striped">
     <thead class="thead">
         <tr>
-            <td></td>
-            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Name)</td>
-            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Email)</td>
-            <td>@Html.DisplayNameFor(x => x.PageUsers[0].Status)</td>
-            <td>@Html.DisplayNameFor(x => x.PageUsers[0].LastLogin)</td>
+            <th>
+                <input type="checkbox" id="selectAll" title="Select all" />
+            </th>
+            <th>@Html.DisplayNameFor(x => x.PageUsers[0].Name)</th>
+            <th>@Html.DisplayNameFor(x => x.PageUsers[0].Email)</th>
+            <th>@Html.DisplayNameFor(x => x.PageUsers[0].Status)</th>
+            <th>@Html.DisplayNameFor(x => x.PageUsers[0].LastLogin)</th>
         </tr>
     </thead>
     <tbody>
-        @foreach(var u in Model.PageUsers)
+        @foreach (var u in Model.PageUsers)
         {
             <tr>
                 <td>
-                    <input type="checkbox" form="select-id" name="ids" value="@u.Id"/>
+                    <input type="checkbox" form="select-id" name="ids" value="@u.Id" class="user-checkbox" />
                 </td>
                 <td>
                     @u.Name
@@ -54,9 +56,9 @@
 </table>
 
 <nav>
-    @if(Model.Pagination.HasPreviousPage())
+    @if (Model.Pagination.HasPreviousPage())
     {
-       <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page - 1)">Previous page</a> 
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page - 1)">Previous page</a>
     }
     <span class="btn btn-secondary disabled">
         Page @Model.Pagination.Page
@@ -66,3 +68,7 @@
         <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page + 1)">Next page</a>
     }
 </nav>
+
+@section Scripts {
+    <script src="~/js/users-table.js"></script>
+}
