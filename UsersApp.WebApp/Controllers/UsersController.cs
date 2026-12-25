@@ -40,23 +40,46 @@ namespace UsersApp.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> Block(SelectedUsersViewModel model)
         {
-            service.BlockById(model.Ids);
-            var userId = HttpContext.GetParsedUserId();
+            if (model.Ids.Count == 0)
+            {
+                SetIndexError();
+            }
+            else
+            {
+                service.BlockById(model.Ids);
+                var userId = HttpContext.GetParsedUserId();
+                SetIndexSuccess();
+            }
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public IActionResult Unblock(SelectedUsersViewModel model)
         {
-            service.UnblockById(model.Ids);
+            if (model.Ids.Count == 0)
+            {
+                SetIndexError();
+            }
+            else
+            {
+                service.UnblockById(model.Ids);
+                SetIndexSuccess();
+            }
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public async Task<IActionResult> Delete(SelectedUsersViewModel model)
         {
-            service.DeleteById(model.Ids);
-            var userId = HttpContext.GetParsedUserId();
+            if (model.Ids.Count == 0)
+            {
+                SetIndexError();
+            }
+            else
+            {
+                service.DeleteById(model.Ids);
+                SetIndexSuccess();
+            }
             return RedirectToAction(nameof(Index));
         }
 
@@ -64,8 +87,18 @@ namespace UsersApp.WebApp.Controllers
         public async Task<IActionResult> DeleteUnverified()
         {
             service.DeleteUnverified();
-            var userId = HttpContext.GetParsedUserId();
+            SetIndexSuccess();
             return RedirectToAction(nameof(Index));
+        }
+
+        private void SetIndexError()
+        {
+            TempData["IndexPageError"] = "The operation cannot be performed. No user has been selected";
+        }
+
+        private void SetIndexSuccess()
+        {
+            TempData["IndexPageSuccess"] = "The operation was completed successfully";
         }
     }
 }

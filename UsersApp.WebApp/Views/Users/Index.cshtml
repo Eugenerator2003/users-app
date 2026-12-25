@@ -1,6 +1,8 @@
 ﻿@model IndexViewModel
 @{
     ViewData["Title"] = "Manage accounts";
+    var successMessage = TempData["IndexPageSuccess"]?.ToString() ?? "";
+    var errorMessage = TempData["IndexPageError"]?.ToString() ?? "";
 }
 
 <div>
@@ -24,7 +26,18 @@
         </button>
     </form>
 </div>
-
+@if(!string.IsNullOrWhiteSpace(successMessage))
+{
+    <h4 class="text-success mt-3">
+        @successMessage
+    </h4>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <h4 class="text-danger mt-3">
+        @errorMessage
+    </h4>
+}
 <table class="table table-striped">
     <thead class="thead">
         <tr>
