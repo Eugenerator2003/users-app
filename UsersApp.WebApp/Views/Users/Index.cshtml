@@ -4,11 +4,24 @@
 }
 
 <div>
-    <form id="select-id" asp-controller="Users" method="post">
-        <input type="submit" asp-action="Block" value="Block" class="btn btn-primary" />
-        <input type="submit" asp-action="Unblock" value="Unblock" class="btn btn-primary" />
-        <input type="submit" asp-action="Delete" value="Delete" class="btn btn-danger" />
-        <input type="submit" asp-action="DeleteUnverified" value="Delete unverified" class="btn btn-danger" />
+    <form id="select-id" asp-controller="Users" method="post" class="d-flex flex-row gap-1">
+        <button type="submit" asp-action="Block" class="btn btn-primary">Block</button>
+        <button type="submit" asp-action="Unblock" class="btn btn-primary d-inline-flex align-items-center justify-content-center" title="Unblock">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+        <button type="submit" asp-action="Delete" class="btn btn-danger d-inline-flex align-items-center justify-content-center" title="Delete">
+            <svg width="20" height="20" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M554.666667 96A117.333333 117.333333 0 0 1 672 213.333333v10.666667H896a32 32 0 0 1 0 64h-53.333333V725.333333A202.666667 202.666667 0 0 1 640 928H384A202.666667 202.666667 0 0 1 181.333333 725.333333V288H128a32 32 0 0 1 0-64h224V213.333333A117.333333 117.333333 0 0 1 469.333333 96h85.333334zM245.333333 725.333333A138.666667 138.666667 0 0 0 384 864h256A138.666667 138.666667 0 0 0 778.666667 725.333333V288H245.333333V725.333333z m352-32a32 32 0 0 1 0 64h-170.666666a32 32 0 0 1 0-64h170.666666z m-128-533.333333c-29.44 0-53.333333 23.893333-53.333333 53.333333v10.666667h192V213.333333c0-29.44-23.893333-53.333333-53.333333-53.333333h-85.333334z" />
+            </svg>
+        </button>
+        <button type="submit" asp-action="DeleteUnverified" class="btn btn-danger d-inline-flex align-items-center justify-content-center" title="Delete unverified">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-3.4 7.3L9.8 8.1l2.2 2.2 2.2-2.2 1.2 1.2-2.2 2.2 2.2 2.2-1.2 1.2-2.2-2.2-2.2 2.2-1.2-1.2 2.2-2.2-2.2-2.2z" />
+            </svg>
+        </button>
     </form>
 </div>
 
