@@ -24,7 +24,13 @@ ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./UsersApp.WebApp.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # Этот этап используется в рабочей среде или при запуске из VS в обычном режиме (по умолчанию, когда конфигурация отладки не используется)
-FROM base AS final
+from base as final
+user root
+run apt-get update && apt-get install -y mysql-client
+user $APP_UID
+
 WORKDIR /app
 COPY --from=publish /app/publish .
+COPY ["./init_db.sql", "init_db.sql"]
 ENTRYPOINT ["dotnet", "UsersApp.WebApp.dll"]
+
