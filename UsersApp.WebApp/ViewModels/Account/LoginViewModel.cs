@@ -18,11 +18,14 @@ namespace UsersApp.WebApp.ViewModels.Account
 
         public string StatusMessage { get; set; }
 
+        public bool IsSuccces { get; set; }
+
         public LoginViewModel()
         {
             Email = string.Empty;
             Password = string.Empty;
             StatusMessage = string.Empty;
+            IsSuccces = true;
         }
     }
 }

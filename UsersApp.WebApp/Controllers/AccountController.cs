@@ -101,7 +101,7 @@ namespace UsersApp.WebApp.Controllers
         public async Task<IActionResult> Logout()
         {
             await HttpContext.Logout();
-            return RedirectToUsersIndex();
+            return RedirectToAction(nameof(Login));
         }
 
         [HttpGet]
@@ -169,35 +169,66 @@ namespace UsersApp.WebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> VerifyForgotPassword(VerifyForgotPasswordViewModel model)
         {
-            var loginModel = new LoginViewModel() { StatusMessage = "Invalid password reset token." };
             if (!ModelState.IsValid)
             {
-                return View(nameof(Login), loginModel);
+                return RedirectToLoginWithInvalidResetPasswordtoken();
             }
             var user = accountService.VerifyUserWithForgottenPassword(model.Token);
-            if (user is not null)
+            if (user is null)
             {
-                await HttpContext.Login(user.Id);
-                return RedirectToAction(nameof(ResetPassword));
+                return RedirectToLoginWithInvalidResetPasswordtoken();
             }
-            return View(nameof(Login), loginModel);
+            TempData["userId"] = user.Id;
+            TempData["resetPasswordToken"] = model.Token.ToString();
+            return RedirectToAction(nameof(ResetPassword));
         }
 
         [HttpGet]
         public async Task<IActionResult> ResetPassword()
         {
-            throw new NotImplementedException();
+            var userId = TempData["userId"]?.ToString();
+            var token = TempData["resetPasswordToken"]?.ToString();
+            if (!string.IsNullOrEmpty(token) && int.TryParse(userId, out var id))
+            {
+                return View(new ResetPasswordViewModel() { Token = token, UserId = id});
+            }
+            else
+            {
+                return RedirectToLoginWithInvalidResetPasswordtoken();
+            }
         }
 
         [HttpPost]
-        public async Task<IActionResult> ResetPassword(object o)
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(model.Token))
+            {
+                return RedirectToLoginWithInvalidResetPasswordtoken();
+            }
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            if (accountService.ResetPassword(model.UserId, model.NewPassword, model.Token))
+            {
+                TempData["LoginPageMessage"] = "The password has been successfully reset";
+                return RedirectToUsersIndex();
+            }
+            else
+            {
+                return RedirectToLoginWithInvalidResetPasswordtoken();
+            }
         }
 
         private IActionResult RedirectToUsersIndex()
         {
             return RedirectToAction(nameof(UsersController.Index), nameof(UsersController).Replace("Controller", ""));
+        }
+
+        private IActionResult RedirectToLoginWithInvalidResetPasswordtoken()
+        {
+            TempData["LoginPageError"] = "Invalid password reset token";
+            return RedirectToAction(nameof(Login));
         }
     }
 }
