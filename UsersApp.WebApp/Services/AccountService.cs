@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using MySql.Data.MySqlClient;
 using System.Data.Common;
 using UsersApp.WebApp.Models;
 
@@ -13,11 +14,14 @@ namespace UsersApp.WebApp.Services
 
         private readonly IEmailVerifier verifier;
 
-        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier)
+        private readonly IUniqueValueExceptionVerifier exceptionVerifier;
+
+        public AccountService(ApplicationDbContext db, PasswordHasher<User> hasher, IEmailVerifier verifier, IUniqueValueExceptionVerifier exceptionVerifier)
         {
             this.db = db;
             this.hasher = hasher;
             this.verifier = verifier;
+            this.exceptionVerifier = exceptionVerifier;
         }
 
         public bool RegisterUser(string name, string email, string password)
@@ -32,7 +36,7 @@ namespace UsersApp.WebApp.Services
                 db.Users.Add(user);
                 db.SaveChanges();
             }
-            catch (DbUpdateException)
+            catch (DbUpdateException ex) when (exceptionVerifier.Verify(ex.InnerException))
             {
                 return false;
             }

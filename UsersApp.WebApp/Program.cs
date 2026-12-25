@@ -29,6 +29,7 @@ namespace UsersApp.WebApp
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<AccountService>();
             builder.Services.AddScoped<UsersService>();
+            builder.Services.AddScoped<IUniqueValueExceptionVerifier, MySqlUniqueValueExceltionVerifier>();
             builder.Services.AddSingleton((services) =>
             {
                 return new SmtpEmailSender(fromEmail, smtpServer, password);
