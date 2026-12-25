@@ -151,11 +151,11 @@ namespace UsersApp.WebApp.Controllers
         [HttpGet]
         public IActionResult ForgotPassword()
         {
-            return View(new RememberPasswordViewModel());
+            return View(new ForgotPasswordViewModel());
         }
 
         [HttpPost]
-        public IActionResult ForgotPassword(RememberPasswordViewModel model)
+        public IActionResult ForgotPassword(ForgotPasswordViewModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -163,7 +163,7 @@ namespace UsersApp.WebApp.Controllers
             }
             accountService.SendForgotPasswordMessage(model.Email);
             TempData["LoginPageMessage"] = "A link to change your password has been sent to the provided email address.";
-            return View(model);
+            return RedirectToAction(nameof(Login));
         }
 
         [HttpGet]
@@ -193,13 +193,13 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ChangePasswordAfterForgot()
+        public async Task<IActionResult> ResetPassword()
         {
             throw new NotImplementedException();
         }
 
         [HttpPost]
-        public async Task<IActionResult> ChangePasswordAfterForgot(object o)
+        public async Task<IActionResult> ResetPassword(object o)
         {
             throw new NotImplementedException();
         }
