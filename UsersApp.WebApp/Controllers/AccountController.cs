@@ -139,11 +139,11 @@ namespace UsersApp.WebApp.Controllers
             var id = HttpContext.GetParsedUserId()!.Value;
             if (accountService.ChangePassword(id, model.OldPassword, model.NewPassword))
             {
-                TempData["ChangePasswordErrorMessage"] = "Incorrect old password";
+                TempData["ChangePasswordSuccessMessage"] = "Password has been successfully changed";
             }
             else
             {
-                TempData["ChangePasswordSuccessMessage"] = "Password has been successfully changed";
+                TempData["ChangePasswordErrorMessage"] = "Incorrect old password";
             }
             return RedirectToAction(nameof(About));
         }
