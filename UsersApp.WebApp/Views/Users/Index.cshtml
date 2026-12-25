@@ -84,14 +84,14 @@
 <nav>
     @if (Model.Pagination.HasPreviousPage())
     {
-        <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page - 1)">Previous page</a>
+        <a class="btn btn-primary" asp-controller="Users" asp-action="Index" asp-route-page="@(Model.Pagination.Page - 1)">Previous page</a>
     }
     <span class="btn btn-secondary disabled">
         Page @Model.Pagination.Page
     </span>
     @if (Model.Pagination.HasNextPage())
     {
-        <a class="btn btn-primary" asp-controller="Account" asp-action="Index" asp-route-page="@(Model.Pagination.Page + 1)">Next page</a>
+        <a class="btn btn-primary" asp-controller="Users" asp-action="Index" asp-route-page="@(Model.Pagination.Page + 1)">Next page</a>
     }
 </nav>
 

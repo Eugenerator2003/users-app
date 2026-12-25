@@ -17,7 +17,7 @@ namespace UsersApp.WebApp.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index(int page, int pageSize = 20)
+        public IActionResult Index(int page, int pageSize = 10)
         {
             var pageResult = service.GetUsersByPage(page, pageSize);
             var model = new IndexViewModel();
