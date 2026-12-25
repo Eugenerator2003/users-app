@@ -62,7 +62,7 @@ namespace UsersApp.WebApp
             app.UseRouting();
             app.UseStaticFiles();
             app.UseAuthentication();
-            app.UseMiddleware<AuthentificationMiddleware>();
+            app.UseMiddleware<UsersAuthenticationMiddleware>();
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Users}/{action=Index}/{id?}")

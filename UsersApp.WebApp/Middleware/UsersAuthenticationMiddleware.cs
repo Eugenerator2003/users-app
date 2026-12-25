@@ -8,7 +8,7 @@ using UsersApp.WebApp.Util;
 
 namespace UsersApp.WebApp.Middleware
 {
-    public class AuthentificationMiddleware
+    public class UsersAuthenticationMiddleware
     {
         private static readonly CultureInfo culture = CultureInfo.InvariantCulture;
         private static string[] basePaths = [
@@ -32,12 +32,12 @@ namespace UsersApp.WebApp.Middleware
 
         private readonly RequestDelegate next;
 
-        public AuthentificationMiddleware(RequestDelegate next)
+        public UsersAuthenticationMiddleware(RequestDelegate next)
         {
             this.next = next;
         }
 
-        public async Task Invoke(HttpContext context, AccountService service)
+        public async Task Invoke(HttpContext context, ApplicationDbContext db)
         {
             bool needRedirect = false;
             var path = context.Request.Path.Value;
@@ -46,7 +46,7 @@ namespace UsersApp.WebApp.Middleware
                 var idStr = context.GetUserId();
                 if (idStr is not null && int.TryParse(idStr, out var id))
                 {
-                    var user = service.GetUserById(id);
+                    var user = db.Users.FirstOrDefault(u => u.Id == id);
                     if (user is null || user.IsBlocked)
                     {
                         needRedirect = true;
