@@ -57,8 +57,8 @@ namespace UsersApp.WebApp
             if (!app.Environment.IsDevelopment())
             {
                 app.UseHsts();
+                app.UseHttpsRedirection();
             }
-            app.UseHttpsRedirection();
             app.UseRouting();
             app.UseStaticFiles();
             app.UseAuthentication();
