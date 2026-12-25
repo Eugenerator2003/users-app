@@ -222,6 +222,8 @@ namespace UsersApp.WebApp.Controllers
 
         private IActionResult RedirectToUsersIndex()
         {
+            TempData.Remove("IndexPageSuccess");
+            TempData.Remove("IndexPageError");
             return RedirectToAction(nameof(UsersController.Index), nameof(UsersController).Replace("Controller", ""));
         }
 
