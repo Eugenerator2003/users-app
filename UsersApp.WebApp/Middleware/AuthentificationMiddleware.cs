@@ -11,15 +11,18 @@ namespace UsersApp.WebApp.Middleware
     public class AuthentificationMiddleware
     {
         private static readonly CultureInfo culture = CultureInfo.InvariantCulture;
+        private static string[] basePaths = [
+                nameof(AccountController.Login),
+                nameof(AccountController.Register),
+                nameof(AccountController.Verify),
+                nameof(AccountController.ForgotPassword),
+                nameof(AccountController.VerifyForgotPassword),
+                nameof(AccountController.ResetPassword)
+            ];
 
         private static bool IsBaseAccountPages(string path)
         {
-            var culture = CultureInfo.InvariantCulture;
-            return IsEndsWith(path, nameof(AccountController.Login)) ||
-                   IsEndsWith(path, nameof(AccountController.Register)) ||
-                   IsEndsWith(path, nameof(AccountController.Verify)) ||
-                   IsEndsWith(path, nameof(AccountController.ForgotPassword)) ||
-                   IsEndsWith(path, nameof(AccountController.ChangePasswordAfterForgot));
+            return basePaths.Any(p => IsEndsWith(path, p));
         }
 
         private static bool IsEndsWith(string path, string endWidth)
